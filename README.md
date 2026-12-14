@@ -47,6 +47,8 @@ dsh plugin --profile desktop add "git+https://github.com/HaikeThreat/dsh-subagen
 dsh plugin --profile desktop add "link:/path/to/dsh-subagent-zcode"
 ```
 
+`link:` 只建立符号链接，不会替插件目录安装 `dependencies`。首次链接或升级这里的依赖版本后，先在插件目录执行一次 `pnpm install`，否则加载时会报 `ERR_MODULE_NOT_FOUND`（`node_modules/` 已由 `.gitignore` 忽略）。
+
 装完**必须新开一个会话**——工具在会话启动时绑定，旧会话不会出现 `subagent_zcode`。
 
 ### 配置
@@ -158,19 +160,22 @@ printf '%s\n' \
 
 ## 版本兼容（仅 DSH 插件）
 
-`peerDependencies` 精确钉在 `@deepseek-ai/dsh-subagent@0.2.2-rc.1`。DSH 的兼容闸要求声明的 peer 与宿主运行时版本严格一致，peer 对不上就会被拦下（插件页会显示「异常」），所以按版本选装：
+`engines.dsh` 声明为 `^0.3.0-rc.2`；`peerDependencies` 里的 `@deepseek-ai/dsh-subagent` 仍精确钉在 `0.3.0-rc.2`，`@deepseek-ai/dsh-tool-subagent` 和 `@deepseek-ai/schemastery` 也同步到同一发行线。DSH 的兼容闸优先按 `engines.dsh` 判断（`^0.3.0-rc.2` 接受 `0.3.0-rc.2` 及后续的 0.3.x），缺省才逐个比对 `@deepseek-ai/dsh-*` peer。
 
 | 你的 DSH | 装哪个 | 说明 |
 |---|---|---|
-| **0.2.2-rc.1**（当前 `latest`） | 本版本（v0.3.x） | 声明 `0.2.2-rc.1` |
+| **0.3.0-rc.2**（当前） | 本版本（v0.3.1） | `engines.dsh: ^0.3.0-rc.2` |
+| 0.2.2-rc.1 | `v0.3.0` 标签 | 那一版声明的是 `0.2.2-rc.1` |
 | 0.2.1-rc.5（旧稳定线） | `v0.1.0` 标签 | 那一版声明的是 `0.2.1-rc.5` |
 | 0.2.2-alpha.x | 不支持 | 预览版，API 有差异 |
 
 旧线安装示例：
 
 ```bash
-dsh plugin --profile desktop add "git+https://github.com/HaikeThreat/dsh-subagent-zcode.git#v0.1.0"
+dsh plugin --profile desktop add "git+https://github.com/HaikeThreat/dsh-subagent-zcode.git#v0.3.0"
 ```
+
+跨过 0.3 这条线之后升级 DSH（例如到 0.4），请先按新版 DSH 的升级指南核对 subagent 提供方接口，再更新这里的声明。
 
 **MCP 方式不受此限制**，与 DSH 版本无关。
 

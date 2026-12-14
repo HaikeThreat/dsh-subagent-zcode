@@ -1,6 +1,6 @@
 {
   "name": "dsh-subagent-zcode",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Delegate one-shot tasks to the locally installed ZCode CLI — as a DeepSeek Harness subagent provider or as an MCP server.",
   "license": "MIT",
@@ -29,12 +29,15 @@
   "exports": {
     ".": "./lib/index.js"
   },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
   "peerDependencies": {
-    "@deepseek-ai/dsh-subagent": "0.2.2-rc.1"
+    "@deepseek-ai/dsh-subagent": "0.3.0-rc.2"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-tool-subagent": "0.2.2-rc.1",
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "@deepseek-ai/dsh-tool-subagent": "0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "~3.20.0"
   },
   "dsh": {
     "bundle": {
